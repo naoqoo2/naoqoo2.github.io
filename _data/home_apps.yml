@@ -18,3 +18,8 @@
   description: 飲み会のお会計を「いい感じ」に割り勘。多めに払う人・少なめの人を5段階で分けて、1人あたりの金額を出します。
   url: /app/warikan/
   icon: /app/warikan/icon.svg
+- name: PC道場
+  kind: PC操作の練習
+  description: コピペ、2本指スクロール、画面の切り替え。仕事で使うショートカットとPCの基本操作を、手を動かして覚える練習場。
+  url: /app/pc-dojo/
+  icon: /app/pc-dojo/icon.svg

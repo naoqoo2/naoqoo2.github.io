@@ -10,6 +10,27 @@ naoqoo2がつくったアプリたちです。気になったら試してみて�
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin: 1.5rem 0;">
 
   <div style="border: 1px solid #e5e0d8; border-radius: 14px; overflow: hidden; background: #fff; display: flex; flex-direction: column; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+    <a href="/app/pc-dojo/" target="_blank" rel="noopener noreferrer" style="display: block; background: #DCE4F7; padding: 1.75rem; text-align: center;">
+      <img src="/app/pc-dojo/icon.svg" alt="PC道場 アイコン" style="width: 76px; height: 76px; border-radius: 20px; box-shadow: 0 4px 12px rgba(53,82,163,0.3);">
+    </a>
+    <div style="padding: 1rem 1.25rem 1.25rem; display: flex; flex-direction: column; flex: 1; gap: 0.5rem;">
+      <div style="font-size: 1.15rem; font-weight: 700;">PC道場</div>
+      <p style="margin: 0; font-size: 0.9rem; color: #555;">パソコンがちょっと苦手な人のための練習場。仕事で使うショートカットとPCの基本操作を、実際に手を動かして覚えられます。</p>
+      <ul style="margin: 0; padding-left: 1.2rem; font-size: 0.85rem; color: #666;">
+        <li>コピペ・トラックパッド・デスクトップ・プレゼンの4つの道場</li>
+        <li>お題の操作ができると、その場で「お見事！」と合格</li>
+        <li>Windows / Mac を自動で判定、切り替えもできる</li>
+        <li>道場ごとに達成率を表示、全部クリアで免許皆伝</li>
+      </ul>
+      <div style="margin-top: auto; padding-top: 0.75rem; text-align: center;">
+        <a href="/app/pc-dojo/" target="_blank" rel="noopener noreferrer" style="display: inline-block; background: #3552A3; color: white; padding: 0.65rem 2rem; border-radius: 999px; text-decoration: none; font-weight: 600; box-shadow: 0 2px 8px rgba(53,82,163,0.35);">
+          使ってみる
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div style="border: 1px solid #e5e0d8; border-radius: 14px; overflow: hidden; background: #fff; display: flex; flex-direction: column; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
     <a href="/app/warikan/" target="_blank" rel="noopener noreferrer" style="display: block; background: #FFF4C2; padding: 1.75rem; text-align: center;">
       <img src="/app/warikan/icon.svg" alt="warikan アイコン" style="width: 76px; height: 76px; border-radius: 20px; box-shadow: 0 4px 12px rgba(36,81,63,0.3);">
     </a>

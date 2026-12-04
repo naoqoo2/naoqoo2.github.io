@@ -47,8 +47,8 @@ body:is(.layout--notebook-home, .layout--recipe-index) #main.notebook { max-widt
 .notebook .notebook-text-link { display: inline-block; font-size: 11px; white-space: nowrap; color: var(--green); }
 .notebook-text-link span { margin-left: 12px; }
 .notebook-apps { padding: 28px 28px 30px; background: #e9ede3; border-top: 2px solid var(--green); border-bottom: 1px solid var(--rule); }
-.notebook-apps__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.notebook-app { padding: 0 22px; display: flex; flex-direction: column; }
+.notebook-apps__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.notebook-app { padding: 0 16px; display: flex; flex-direction: column; }
 .notebook-app:first-child { padding-left: 0; }
 .notebook-app:last-child { padding-right: 0; }
 .notebook-app + .notebook-app { border-left: 1px solid #c8cebf; }
@@ -109,6 +109,11 @@ body:is(.layout--notebook-home, .layout--recipe-index) #main.notebook { max-widt
 :is(.layout--notebook-home, .layout--recipe-index) .search-content { max-width: 1120px; }
 :is(.layout--notebook-home, .layout--recipe-index) .search-content .search-input { color: var(--ink); background: transparent; }
 :is(.layout--notebook-home, .layout--recipe-index) section[id] { scroll-margin-top: 30px; }
+@media (min-width: 851px) and (max-width: 1180px) {
+  .notebook-apps__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 26px; }
+  .notebook-app:nth-child(3n+1) { padding-left: 0; border-left: 0; }
+  .notebook-app:nth-child(3n) { padding-right: 0; }
+}
 @media (max-width: 850px) {
   .notebook-apps__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 26px; }
   .notebook-app { padding: 0 17px; }
