@@ -21,7 +21,6 @@
   let ac;
   const SFX = {
     tap: [[520, 0, .06]],
-    enter: [[98, 0, .18], [98, .2, .18], [131, .42, .5], [196, .42, .5]],
     ok: [[660, 0, .1], [880, .09, .1], [1320, .18, .22]],
     clear: [[523, 0, .12], [659, .12, .12], [784, .24, .12], [1047, .36, .4], [784, .36, .4]],
   };
@@ -613,7 +612,7 @@
     const close = () => el.remove();
     el.addEventListener('click', close);
     setTimeout(close, reduced ? 700 : 1700);
-    sfx('enter'); shout();
+    shout();
   }
 
   function confetti(n) {
@@ -641,7 +640,7 @@
     if ('start' in ds) { sound = ds.start === '1'; if (sound) loadVoices(); sfx('ok'); showHome(); }
     else if (ds.os) { os = ds.os; store.os = os; save(); sfx('tap'); render(); }
     else if ('sound' in ds) { sound = !sound; if (sound) loadVoices(); sfx('tap'); b.setAttribute('aria-pressed', sound); b.textContent = `音：${sound ? 'あり' : 'なし'}`; }
-    else if (ds.go === 'home') { sfx('tap'); showHome(); }
+    else if (ds.go === 'home') { if (!b.classList.contains('logo')) sfx('tap'); showHome(); }
     else if (ds.dojo) { const d = DOJOS[+ds.dojo]; const i = d.missions.findIndex(m => !store.done[m.id]); showMission(+ds.dojo, Math.max(i, 0)); enter(+ds.dojo); }
     else if (ds.mi) { sfx('tap'); showMission(view.di, +ds.mi); }
     else if ('ok' in ds) win();
