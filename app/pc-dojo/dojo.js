@@ -43,6 +43,30 @@
     } catch { /* 音が出せない環境は無視 */ }
   }
 
+  /** 「たのもー！」の声。10種類からランダムに1つ鳴らす（同じ声が続かないようにする） */
+  const VOICE_COUNT = 10;
+  let voices = null, lastVoice = -1;
+  function loadVoices() {
+    if (voices) return;
+    voices = Array.from({ length: VOICE_COUNT }, (_, i) => {
+      const a = new Audio(`./voice/tanomo-${String(i + 1).padStart(2, '0')}.m4a`);
+      a.preload = 'auto';
+      return a;
+    });
+  }
+  function shout() {
+    if (!sound) return;
+    try {
+      loadVoices();
+      let i = Math.floor(Math.random() * (lastVoice < 0 ? VOICE_COUNT : VOICE_COUNT - 1));
+      if (lastVoice >= 0 && i >= lastVoice) i++;
+      lastVoice = i;
+      const a = voices[i];
+      a.currentTime = 0;
+      const p = a.play(); if (p) p.catch(() => {});
+    } catch { /* 再生できない環境は無視 */ }
+  }
+
   /* ---------- キーと指の図 ---------- */
   const KEYS = {
     MOD: { win: ['Ctrl', '', 'control'], mac: ['⌘', 'command', 'meta'] },
@@ -488,6 +512,7 @@
         <button class="btn primary" data-start="1">音ありではじめる</button>
         <button class="btn" data-start="0">音なしではじめる</button>
       </div>
+      <p class="note">音は楽しく学ぶための演出です。お好みでどうぞ。</p>
       ${touchOnly ? '<p class="note">このサイトはノートPC（キーボードとトラックパッド）向けです。PCで開いてね。</p>' : ''}
     </section>`;
   }
@@ -588,7 +613,7 @@
     const close = () => el.remove();
     el.addEventListener('click', close);
     setTimeout(close, reduced ? 700 : 1700);
-    sfx('enter');
+    sfx('enter'); shout();
   }
 
   function confetti(n) {
@@ -613,9 +638,9 @@
     const b = e.target.closest('button');
     if (!b) return;
     const ds = b.dataset;
-    if ('start' in ds) { sound = ds.start === '1'; sfx('ok'); showHome(); }
+    if ('start' in ds) { sound = ds.start === '1'; if (sound) loadVoices(); sfx('ok'); showHome(); }
     else if (ds.os) { os = ds.os; store.os = os; save(); sfx('tap'); render(); }
-    else if ('sound' in ds) { sound = !sound; sfx('tap'); b.setAttribute('aria-pressed', sound); b.textContent = `音：${sound ? 'あり' : 'なし'}`; }
+    else if ('sound' in ds) { sound = !sound; if (sound) loadVoices(); sfx('tap'); b.setAttribute('aria-pressed', sound); b.textContent = `音：${sound ? 'あり' : 'なし'}`; }
     else if (ds.go === 'home') { sfx('tap'); showHome(); }
     else if (ds.dojo) { const d = DOJOS[+ds.dojo]; const i = d.missions.findIndex(m => !store.done[m.id]); showMission(+ds.dojo, Math.max(i, 0)); enter(+ds.dojo); }
     else if (ds.mi) { sfx('tap'); showMission(view.di, +ds.mi); }
